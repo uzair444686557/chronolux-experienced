@@ -1,0 +1,130 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* ChronoLux palette */
+  --color-obsidian: #0A0A0F;
+  --color-midnight: #0D1420;
+  --color-charcoal: #1A1A28;
+  --color-gold: #C9A84C;
+  --color-gold-light: #E8C97A;
+  --color-gold-dark: #8B6914;
+  --color-silver: #E8E8F0;
+  --color-silver-muted: #9090A8;
+  --color-crimson: #8B1A1A;
+  --color-ivory: #F5F0E8;
+
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #0A0A0F;
+  --foreground: #E8E8F0;
+  --card: #1A1A28;
+  --card-foreground: #E8E8F0;
+  --popover: #0D1420;
+  --popover-foreground: #E8E8F0;
+  --primary: #C9A84C;
+  --primary-foreground: #0A0A0F;
+  --secondary: #1A1A28;
+  --secondary-foreground: #E8E8F0;
+  --muted: #1A1A28;
+  --muted-foreground: #9090A8;
+  --accent: #C9A84C;
+  --accent-foreground: #0A0A0F;
+  --destructive: #8B1A1A;
+  --destructive-foreground: #E8E8F0;
+  --border: rgba(201, 168, 76, 0.15);
+  --input: rgba(255, 255, 255, 0.04);
+  --ring: #C9A84C;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    background-color: var(--color-obsidian);
+  }
+
+  body {
+    background-color: var(--color-obsidian);
+    color: var(--color-silver);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-silver);
+  }
+}
+
+@utility glass-panel {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+@utility text-gold-gradient {
+  background: linear-gradient(135deg, #8B6914 0%, #C9A84C 45%, #E8C97A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility btn-gold {
+  background: linear-gradient(135deg, #8B6914, #C9A84C, #E8C97A);
+  color: #0A0A0F;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@utility caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 400;
+}
+
+@keyframes chrono-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+@keyframes chrono-spin {
+  to { transform: rotate(360deg); }
+}
